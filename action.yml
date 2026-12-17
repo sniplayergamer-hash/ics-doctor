@@ -1,0 +1,36 @@
+name: 'ics-doctor'
+description: 'Zero-dependency RFC 5545/5546 iCalendar (.ics) auditor for Outlook, Google & Apple compatibility.'
+branding:
+  icon: 'calendar'
+  color: 'blue'
+inputs:
+  path:
+    description: 'Path to an .ics file or directory containing .ics files'
+    required: true
+  format:
+    description: 'Output format: github, text, json, or sarif'
+    required: false
+    default: 'github'
+  strict:
+    description: 'Fail on warnings as well as errors (true or false)'
+    required: false
+    default: 'false'
+  max-line-octets:
+    description: 'Maximum physical line length in UTF-8 octets (default: 75)'
+    required: false
+    default: '75'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run ics-doctor
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_MAX_LINE_OCTETS: ${{ inputs.max-line-octets }}
+      run: |
+        ARGS=("check" "$INPUT_PATH" "--format" "$INPUT_FORMAT" "--max-line-octets" "$INPUT_MAX_LINE_OCTETS")
+        if [ "$INPUT_STRICT" = "true" ]; then ARGS+=("--strict"); fi
+        node "$ACTION_PATH/bin/ics-doctor.js" "${ARGS[@]}"

@@ -1,0 +1,46 @@
+{
+  "name": "ics-doctor",
+  "version": "1.0.0",
+  "description": "Zero-dependency RFC 5545/5546 iCalendar (.ics) validator, Google/Outlook/Apple compatibility auditor, deterministic auto-fixer, and offline RRULE occurrence inspector.",
+  "type": "module",
+  "bin": {
+    "ics-doctor": "./bin/ics-doctor.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "action.yml",
+    "README.md",
+    "llms.txt",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "ics",
+    "icalendar",
+    "rfc5545",
+    "rfc5546",
+    "rrule",
+    "calendar",
+    "validator",
+    "linter",
+    "outlook",
+    "google-calendar",
+    "zero-dependency",
+    "cli"
+  ],
+  "author": "sniplayergamer-hash",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sniplayergamer-hash/ics-doctor.git"
+  }
+}

@@ -1,0 +1,24 @@
+# ics-doctor
+
+> Zero-dependency RFC 5545 / RFC 5546 iCalendar (.ics) auditor, deterministic auto-fixer, and offline RRULE inspector for Node.js 18+ and GitHub Actions.
+
+## Quick Run (GitHub, No Install Required)
+
+- Audit file/dir/stdin: `npx github:sniplayergamer-hash/ics-doctor check <path|-> [--format text|json|sarif|github] [--strict]`
+- Deterministic auto-fix: `npx github:sniplayergamer-hash/ics-doctor fix <file|-> [--out <file> | --in-place | --stdout] [--stamp YYYYMMDDTHHMMSSZ]`
+- Offline RRULE preview: `npx github:sniplayergamer-hash/ics-doctor expand <file|-> [--limit N] [--format text|json]`
+
+## Key Files
+
+- [README.md](README.md): Full documentation, live-verified CLI examples, Client Impact Matrix, GitHub Action usage, and competitor comparison.
+- [bin/ics-doctor.js](bin/ics-doctor.js): Executable CLI entry point.
+- [src/index.js](src/index.js): Public zero-dependency ESM API (`validateIcs`, `fixIcs`, `parseIcs`, `analyzePhysical`, `foldLine`, `parseAndValidateRrule`, `expandEventOccurrences`, `formatText`, `formatJson`, `formatSarif`, `formatGithubAnnotations`).
+- [src/physical.js](src/physical.js): Raw-byte UTF-8 BOM, CRLF, 75-octet limit, and mid-UTF-8 multibyte fold analyzer + Unicode-safe line folder.
+- [src/parser.js](src/parser.js): RFC 5545 content line & component tree parser with null-prototype params and nesting-depth guard.
+- [src/rrule.js](src/rrule.js): RFC 5545 §3.3.10 RRULE validator and deterministic occurrence expander (`DAILY`, `WEEKLY`, `MONTHLY`, `YEARLY`, `BYDAY`, `BYMONTH`, `BYMONTHDAY`, `BYSETPOS`, `EXDATE`).
+- [src/rules.js](src/rules.js): 30+ validation rules across RFC 5545, iTIP (RFC 5546), Outlook/Google/Apple compatibility, and calendar security hygiene (`ICS-SEC-001..003`).
+- [src/fixer.js](src/fixer.js): Lossless deterministic auto-fixer for BOM, CRLF, mid-UTF-8 folds, 75-octet folding, `TZID=UTC`, and optional `--stamp` `DTSTAMP`.
+- [src/formatters.js](src/formatters.js): `text`, `json`, `sarif` (2.1.0), and `github` workflow annotation formatters.
+- [action.yml](action.yml): Marketplace-compliant composite GitHub Action with env-hardened execution.
+- [examples/clean-invite.ics](examples/clean-invite.ics): Valid RFC 5545 + iTIP REQUEST fixture.
+- [examples/broken-outlook.ics](examples/broken-outlook.ics): Realistic broken invite demonstrating Outlook/Google/RFC failures and auto-fix repair.
